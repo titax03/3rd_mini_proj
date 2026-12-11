@@ -1,13 +1,13 @@
-# Eventra - Next.js 16 Frontend Application
+# NexEvent - Next.js 16 Frontend Application
 
 [![Next.js](https://img.shields.io/badge/Frontend-Next.js%2016-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%203-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Theme](https://img.shields.io/badge/Theme-Forest%20Mint%20(%23f4fbf7)-00b887?style=for-the-badge)](#design-system--theme)
+[![Theme](https://img.shields.io/badge/Theme-Forest%20Mint%20(%23f4fbf7)-00b887?style=for-the-badge)](#key-features)
 [![API Status](https://img.shields.io/badge/API-Azure%20Cloud%20Live-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://eventra-backend-springboot-eybhdvaubxcua7ha.centralindia-01.azurewebsites.net/swagger-ui/index.html)
 
-**Eventra** is the Next.js 16 web application interface for the Eventra Platform, seamlessly connected with a Spring Boot 3 REST API backend deployed on Azure Cloud. Built for developers, technical communities, and university chapters to discover tech workshops, join global hackathons, and showcase open-source projects.
+**NexEvent** is the Next.js 16 web application interface for the **NexEvent: Cloud-Based Event, Hackathon and Open-Source Community Platform**, seamlessly connected with a Spring Boot 3 REST API backend deployed on Microsoft Azure Cloud. Built for developers, technical communities, and university chapters to discover tech workshops, join global hackathons, and showcase open-source projects.
 
 ---
 
@@ -17,7 +17,7 @@
 - **Global Slide-Over Detail Drawer**: Interactive right-side drawer component powered by React Context (`DrawerContext.jsx`), rendering quick action buttons, detailed agendas, and judging criteria.
 - **Standalone & Drawer Duality**: Seamless transition between slide-over modal previews and full dedicated pages (`/events/[id]`, `/hackathons/[id]`, `/projects/[id]`).
 - **Live Single-Card Step Carousel**: Auto-rotating hero carousel featuring active hackathons and featured community events.
-- **JWT Session Persistence**: Client-side state synchronization with secure localStorage JWT storage (`eventra_token`) and automated user authentication headers.
+- **JWT Session Persistence**: Client-side state synchronization with localStorage JWT storage (`nexevent_token`) and automated user authentication headers.
 - **Personalized User Dashboard (`/dashboard`)**: Full user profile summary, registered events management, upvoted projects tracker, and dynamic profile editing.
 
 ---
@@ -58,7 +58,7 @@ graph TD
     end
 
     subgraph RemoteBackend ["Azure Cloud Backend API"]
-        AzureSpring["Azure Spring Boot REST API"]:::backend
+        AzureSpring["Azure Spring Boot 3 REST API"]:::backend
     end
 
     User --> RootLayout
@@ -73,7 +73,7 @@ graph TD
     EventsModule --> DrawerProvider
     HackathonsModule --> DrawerProvider
     ProjectsModule --> DrawerProvider
-    
+
     DrawerProvider --> SlideOverDrawer
     RootLayout --> APIClient
     APIClient <--> LocalStorage
@@ -95,12 +95,12 @@ flowchart TD
     OpenDrawer --> SlideIn["Right-Side Detail Drawer Slides Over Screen"]:::drawer
 
     SlideIn --> UserAction{Select Action}
-    
+
     UserAction -->|Click 'RSVP / Register'| PerformAPI["Call POST /api/{type}/{id}/register"]:::api
     PerformAPI --> UpdateUI["Show Green Toast / Success Banner"]:::drawer
-    
+
     UserAction -->|Click 'Open Full Page'| FullPage["Navigate to Standalone Page (/events/[id])"]:::action
-    
+
     UserAction -->|Click Backdrop / Close 'X'| CloseDrawer["closeDrawer() in DrawerContext"]:::drawer
     CloseDrawer --> End(["Drawer Retracts Smoothly"])
 ```
@@ -115,18 +115,18 @@ sequenceDiagram
     actor User as Developer / User
     participant App as Next.js App Router
     participant Store as Local Storage
-    participant API as API Client (lib/api.js)
-    participant Azure as Azure Spring Boot API
+    participant API as API Client (src/lib/api.js)
+    participant Azure as Azure Spring Boot 3 API
 
     User->>App: Submits Login Form (/login)
     App->>API: loginUser(credentials)
     API->>Azure: POST /api/auth/login
-    
+
     alt Login Successful
         Azure-->>API: 200 OK { token, tokenType: "Bearer", user }
-        API->>Store: Save 'eventra_token' & 'eventra_user'
+        API->>Store: Save 'nexevent_token' & 'nexevent_user'
         App->>User: Redirect to /dashboard
-        
+
         App->>API: fetchUserProfile()
         API->>Store: Get Bearer Token
         API->>Azure: GET /api/users/profile (Headers: Authorization: Bearer <token>)
@@ -149,16 +149,16 @@ sequenceDiagram
 | **UI Core** | React 19 & React DOM 19 | Standardized functional components & hooks |
 | **Styling** | Tailwind CSS 4 & PostCSS | Modern utility-first CSS styling engine |
 | **Icons** | Lucide React | Clean, responsive vector icon library |
-| **State Management**| React Context | Global drawer state and overlay management |
+| **State Management** | React Context | Global drawer state and overlay management |
 | **API Client** | Native Fetch API (`src/lib/api.js`) | Centralized HTTP wrapper with automatic JWT injection |
-| **Backend Endpoint**| Azure Spring Boot 3 | Hosted cloud REST API service |
+| **Backend Endpoint** | Azure Spring Boot 3 | Hosted cloud REST API service |
 
 ---
 
 ## Directory Structure
 
-```
-Eventra/
+```text
+NexEvent/
 ├── src/
 │   ├── app/
 │   │   ├── dashboard/         # User profile, registered events & activity dashboard
@@ -174,9 +174,9 @@ Eventra/
 │   │   ├── home/              # Carousel, Featured Events, Hero & Workflow
 │   │   └── ui/                # DetailDrawer, EventCard, HackathonCard, ProjectCard
 │   ├── context/
-│   │   └── DrawerContext.jsx  # Context management for slide-over drawer drawer state
+│   │   └── DrawerContext.jsx  # Context management for slide-over drawer state
 │   └── lib/
-│       └── api.js             # Live API service connector (Azure Spring Boot API)
+│       └── api.js             # Live API service connector (Azure Spring Boot 3 API)
 ├── public/                    # Static images, icons, and assets
 ├── jsconfig.json              # Module alias mapping (@/* -> ./src/*)
 ├── next.config.ts             # Next.js configuration settings
@@ -195,9 +195,9 @@ Eventra/
 
 ### Step-by-Step Setup
 
-1. **Navigate to the frontend directory**:
+1. **Navigate to the project directory**:
    ```bash
-   cd Eventra
+   cd NexEvent
    ```
 
 2. **Install dependencies**:
@@ -225,6 +225,16 @@ Eventra/
 
 - **Backend Base URL**: `https://eventra-backend-springboot-eybhdvaubxcua7ha.centralindia-01.azurewebsites.net`
 - **Interactive OpenAPI Specification**: [Swagger UI Documentation](https://eventra-backend-springboot-eybhdvaubxcua7ha.centralindia-01.azurewebsites.net/swagger-ui/index.html)
+
+---
+
+## Project Team
+
+Developed as a 3rd-year B.Tech (CSE – Data Science) project at **G.L. Bajaj Institute of Technology & Management, Greater Noida** under the supervision of **Ms. Yasha Istwal**:
+
+- **Vinayak Singh** (`2401921540280`)
+- **Yasashvani** (`2401921540288`)
+- **Shivam Maurya** (`2401920130178`)
 
 ---
 
